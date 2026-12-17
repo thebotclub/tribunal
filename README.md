@@ -10,6 +10,13 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/python-3.11%2B-blue)](https://pypi.org/project/tribunal/)
 
+**Tribunal is an open-source governance layer for AI coding agents: it
+records what Claude Code, Cursor, Copilot CLI and Codex CLI do, enforces
+policy across all of them, and tracks what they cost.**
+
+[Website](https://tribunal.dev) · [Docs](https://tribunal.dev/docs) ·
+[Event spec](https://tribunal.dev/spec) · [Pricing](https://tribunal.dev/pricing)
+
 </div>
 
 Claude Code, Cursor, Copilot CLI, Codex CLI -- each has its own logs, its
@@ -20,8 +27,11 @@ and compliance team can actually use.
 
 The CLI, daemon, adapters, policy engine, and event schema are
 **open source (MIT)** -- this repo. The hosted dashboard at
-[app.tribunal.dev](https://app.tribunal.dev) (SSO, retention,
-tamper-evident logs, SOC 2 evidence pack) is the paid tier.
+[app.tribunal.dev](https://app.tribunal.dev) (team dashboard, SSO,
+retention, audit exports to support SOC 2 reviews) is the paid tier.
+See [tribunal.dev/pricing](https://tribunal.dev/pricing).
+
+Tribunal is built by [The Bot Club Pty Ltd](https://thebot.club), Melbourne, Australia.
 
 ## Install
 
@@ -38,16 +48,17 @@ npm install -g tribunal
 ```bash
 tribunal init        # detect installed agents, wire hooks, start the local daemon
 tribunal status      # show what is connected
-tribunal audit tail  # live tail of the unified event stream
+tribunal audit       # show recent entries from the audit log
 ```
 
 Power-user subcommands:
 
 ```bash
-tribunal scan .         # quality-gate scanner (TDD, secrets, lint, SARIF)
-tribunal policy test    # dry-run a policy YAML against recent events
-tribunal cost report    # cross-agent spend over the last 7 days
-tribunal pack list      # list available rule packs (soc2, startup, ...)
+tribunal ci .                # quality gates (TDD, secrets, lint; --format sarif)
+tribunal scan FILE           # prompt-injection scan on a file or stdin
+tribunal policy lint FILE    # validate a policy YAML file
+tribunal cost --last 7d      # cross-agent spend over the last 7 days
+tribunal pack list           # list available rule packs (soc2, startup, ...)
 ```
 
 Full reference: [`tribunal/README.md`](tribunal/README.md).
@@ -58,16 +69,16 @@ Event schema: [`tribunal/spec/event-schema-v1.json`](tribunal/spec/event-schema-
 ```text
 $ tribunal status
 
-  [T]  Tribunal v3.0.0
+  [T]  Tribunal v3.0.1
 
   [ok] daemon running on http://localhost:8088
   [ok] 3 adapters wired (claude-code, cursor, copilot)
   [ok] 247 events in the local log (last 24h)
-  [!]  1 policy block in the last hour -- see: tribunal audit tail
+  [!]  1 policy block in the last hour -- see: tribunal audit
 ```
 
 ```text
-$ tribunal cost report --by agent --last 7d
+$ tribunal cost --by agent --last 7d
 
   Agent           Sessions   Events    Cost (USD)
   claude-code           14     1240        $38.21
@@ -95,9 +106,9 @@ docs/                    MkDocs site
 | Open source (this repo)        | Paid (tribunal.dev cloud)                    |
 |--------------------------------|----------------------------------------------|
 | CLI + local daemon             | Hosted dashboard at app.tribunal.dev         |
-| All agent adapters             | SSO (Google, Microsoft, Okta) and SAML       |
-| Policy engine + YAML rule DSL  | Tamper-evident audit log with retention      |
-| Event schema (v1, MIT, stable) | Compliance evidence pack (SOC 2 / ISO 27001) |
+| All agent adapters             | GitHub sign-in; SAML/OIDC SSO on Compliance |
+| Policy engine + YAML rule DSL  | Hosted audit log with retention controls     |
+| Event schema (v1, MIT, stable) | Audit exports to support SOC 2 / ISO 27001   |
 | Cost tracking + caps           | Multi-org, role-based access control         |
 | Reference cloud workers        | Stripe billing, seat management, DPA         |
 | MIT licensed, fork freely      | Hosted SLA, dedicated support                |
@@ -109,7 +120,7 @@ Self-hosting the cloud workers is fully supported -- see
 
 Tribunal ships with adapters for:
 
-- **Claude Code** -- via the `.claude/claudeconfig.json` hooks
+- **Claude Code** -- via hooks in `~/.claude/settings.json`
 - **Cursor** -- via the editor extension and proxy
 - **GitHub Copilot CLI** -- via shell wrappers
 - **OpenAI Codex CLI** -- via process wrappers
@@ -140,6 +151,14 @@ Security issues: please follow [SECURITY.md](SECURITY.md).
 
 ## License
 
-MIT. See [LICENSE](LICENSE). The hosted product
-(private repo `thebotclub/tribunal.dev`) is proprietary; this repo is
-the entire open layer.
+MIT. See [LICENSE](LICENSE). This repo is the entire open layer; the
+hosted service at app.tribunal.dev is a commercial product of
+The Bot Club Pty Ltd.
+
+## About
+
+[The Bot Club Pty Ltd](https://thebot.club) · ABN 99 695 980 226 ·
+Melbourne, Australia.
+Contact: [hello@tribunal.dev](mailto:hello@tribunal.dev) ·
+Security: [security@tribunal.dev](mailto:security@tribunal.dev) ·
+Privacy: [PRIVACY.md](PRIVACY.md)

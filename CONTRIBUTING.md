@@ -32,8 +32,10 @@ ruff check --fix src/ tests/ # auto-fix lint
 
 ## Code of conduct
 
-Be kind. Discuss ideas, not people. Maintainers reserve the right to lock
-threads or remove comments that violate this.
+Be kind. Discuss ideas, not people. Participation is covered by our
+[Code of Conduct](CODE_OF_CONDUCT.md); maintainers may lock threads or
+remove comments that violate it. Report security issues privately as
+described in [SECURITY.md](SECURITY.md), not in public issues.
 
 ## License
 
