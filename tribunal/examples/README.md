@@ -1,6 +1,12 @@
 # Tribunal -- self-hosted examples
 
-## Docker Compose stack
+## Docker Compose stack (planned, work in progress)
+
+> **Status:** this stack is not ready to run yet. There is no published
+> container image, and the daemon does not yet read the settings this file
+> passes it. Today the daemon runs on each developer machine
+> (`tribunal serve`) and stores events in a local SQLite file
+> (`~/.tribunal/events.db`). A shared, self-hosted deployment is planned.
 
 ```bash
 cd tribunal/examples
@@ -8,9 +14,8 @@ cp .env.example .env       # edit secrets
 docker compose up -d
 ```
 
-That starts:
+When finished, it is meant to start:
 
-- `postgres` on `:5432`
 - `tribunal` daemon on `:8088`
 - `caddy` reverse proxy on `:80`/`:443` (optional -- comment it out if you have your own ingress)
 
@@ -33,13 +38,15 @@ Combine with shipped packs (`secrets-readonly`, `no-prod-writes`, `soc2-baseline
 
 ## Backups
 
+The daemon's event store is a plain SQLite file, so back it up with your
+usual tooling:
+
 ```bash
 # nightly
-pg_dump -h postgres tribunal > /backup/tribunal-$(date +%F).sql
-docker compose exec tribunal tribunal audit export --since 24h > /backup/events.jsonl
+sqlite3 ~/.tribunal/events.db ".backup /backup/events-$(date +%F).db"
 ```
 
-The JSONL export is signed with `TRIBUNAL_SIGNING_KEY` for tamper-evidence.
+Signed (tamper-evident) audit exports are planned, not yet built.
 
 ## Upgrades
 

@@ -1,40 +1,19 @@
-# Tribunal self-hosted stack.
+# Tribunal self-hosted stack -- PLANNED, WORK IN PROGRESS.
 #
-#   docker compose up -d
+# This file sketches the intended shared deployment. It does not run yet:
+# there is no published container image, and the daemon does not yet read
+# TRIBUNAL_POLICY_DIR or serve /healthz. Today the daemon stores events in
+# a local SQLite file (~/.tribunal/events.db); see README.md.
 #
-# Starts the daemon on :8088 backed by Postgres. Mount your own
-# policy packs into /policies and they will be auto-loaded.
-#
-# This stack is the same code that powers the hosted SaaS -- MIT licensed.
+# MIT licensed.
 
 services:
-  postgres:
-    image: postgres:16-alpine
-    restart: unless-stopped
-    environment:
-      POSTGRES_DB: tribunal
-      POSTGRES_USER: tribunal
-      POSTGRES_PASSWORD: ${TRIBUNAL_DB_PASSWORD:-tribunal-change-me}
-    volumes:
-      - tribunal-pg:/var/lib/postgresql/data
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U tribunal -d tribunal"]
-      interval: 5s
-      timeout: 5s
-      retries: 10
-
   tribunal:
     image: ghcr.io/thebotclub/tribunal:latest
     restart: unless-stopped
-    depends_on:
-      postgres:
-        condition: service_healthy
     environment:
-      TRIBUNAL_DB_URL: postgresql://tribunal:${TRIBUNAL_DB_PASSWORD:-tribunal-change-me}@postgres:5432/tribunal
       TRIBUNAL_POLICY_DIR: /policies
       TRIBUNAL_SLACK_WEBHOOK: ${TRIBUNAL_SLACK_WEBHOOK:-}
-      # Set to a long random string. Generates audit-export signatures.
-      TRIBUNAL_SIGNING_KEY: ${TRIBUNAL_SIGNING_KEY:-please-generate-a-random-key}
     ports:
       - "8088:8088"
     volumes:
@@ -60,6 +39,5 @@ services:
       - caddy-config:/config
 
 volumes:
-  tribunal-pg:
   caddy-data:
   caddy-config:

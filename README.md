@@ -27,8 +27,8 @@ and compliance team can actually use.
 
 The CLI, daemon, adapters, policy engine, and event schema are
 **open source (MIT)** -- this repo. The hosted dashboard at
-[app.tribunal.dev](https://app.tribunal.dev) (team dashboard, SSO,
-retention, audit exports to support SOC 2 reviews) is the paid tier.
+[app.tribunal.dev](https://app.tribunal.dev) (a multi-user team
+dashboard with GitHub sign-in) is the paid tier.
 See [tribunal.dev/pricing](https://tribunal.dev/pricing).
 
 Tribunal is built by [The Bot Club Pty Ltd](https://thebot.club), Melbourne, Australia.
@@ -106,12 +106,12 @@ docs/                    MkDocs site
 | Open source (this repo)        | Paid (tribunal.dev cloud)                    |
 |--------------------------------|----------------------------------------------|
 | CLI + local daemon             | Hosted dashboard at app.tribunal.dev         |
-| All agent adapters             | GitHub sign-in; SAML/OIDC SSO on Compliance |
-| Policy engine + YAML rule DSL  | Hosted audit log with retention controls     |
-| Event schema (v1, MIT, stable) | Audit exports to support SOC 2 / ISO 27001   |
+| All agent adapters             | GitHub sign-in (SAML/OIDC SSO planned)       |
+| Policy engine + YAML rule DSL  | Hosted audit log, retention set per plan     |
+| Event schema (v1, MIT, stable) | Signed audit exports (planned)               |
 | Cost tracking + caps           | Multi-org, role-based access control         |
 | Reference cloud workers        | Stripe billing, seat management, DPA         |
-| MIT licensed, fork freely      | Hosted SLA, dedicated support                |
+| MIT licensed, fork freely      | Priority email support                       |
 
 Self-hosting the cloud workers is fully supported -- see
 [`tribunal/cloud/README.md`](tribunal/cloud/README.md).

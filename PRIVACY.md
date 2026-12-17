@@ -25,7 +25,7 @@ update check.
 | Feature | Turned on by | Destination | What is sent |
 |---|---|---|---|
 | Cloud streaming | `TRIBUNAL_CLOUD_URL` and `TRIBUNAL_TOKEN` | The URL you set (for example the hosted Tribunal ingest API, or your own self-hosted workers in `tribunal/cloud/`) | Batches of unified events (see [`tribunal/spec/event-schema-v1.json`](tribunal/spec/event-schema-v1.json)) |
-| Slack alerts | `TRIBUNAL_SLACK_WEBHOOK` | Your Slack incoming webhook | Short alert messages for policy blocks, cost-cap breaches and injection warnings |
+| Slack alerts | `TRIBUNAL_SLACK_WEBHOOK` | Your Slack incoming webhook | Short alert messages for policy blocks and injection warnings |
 
 The npm launcher (`npm install -g tribunal`) is the one exception at
 install time: on first run it installs the Python package from PyPI with
