@@ -36,7 +36,7 @@ comments, commits, code, wiki edits, issues, and other contributions that
 are not aligned to this Code of Conduct.
 
 Instances of abusive, harassing, or otherwise unacceptable behaviour may
-be reported to the project team at `conduct@tribunal.dev`. All complaints
+be reported to the project team at `hello@tribunal.dev`. All complaints
 will be reviewed and investigated and will result in a response that is
 deemed necessary and appropriate to the circumstances.
 

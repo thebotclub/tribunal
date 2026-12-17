@@ -1,8 +1,8 @@
 site_name: Tribunal
 site_description: AI Governance Framework for Claude Code -- rules, cost tracking, and compliance for AI-assisted development.
 site_url: https://tribunal.dev
-repo_url: https://github.com/thebotclub/tribunal.dev
-repo_name: thebotclub/tribunal.dev
+repo_url: https://github.com/thebotclub/tribunal
+repo_name: thebotclub/tribunal
 edit_uri: edit/main/docs/docs/
 
 theme:

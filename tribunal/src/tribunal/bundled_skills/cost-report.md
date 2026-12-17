@@ -14,7 +14,7 @@ Generate a cost breakdown for the current session and historical trends.
 
 ## Current Session
 
-Run `tribunal cost report` to see:
+Run `tribunal cost` to see:
 - Total session cost in USD
 - Token usage (input/output breakdown)
 - Model used

@@ -43,16 +43,16 @@ pip install --user tribunal # fallback
 
 ```text
 tribunal init             # scaffold .tribunal/ in your repo
-tribunal status           # show daemon health
-tribunal rules list       # list active rules
-tribunal scan <file>      # one-shot scan for secrets / prompt injection
-tribunal audit tail       # live audit log
+tribunal status           # show current status
+tribunal rules            # list active rules
+tribunal scan <file>      # prompt-injection scan on a file or stdin
+tribunal audit            # show recent audit log entries
 tribunal serve            # start the local FastAPI daemon
-tribunal pack             # bundle audit logs for the cloud dashboard
-tribunal ci check         # CI-mode gate (exits non-zero on violation)
-tribunal cost report      # local cost rollup
-tribunal policy apply     # apply a policy pack (starter / strict / custom)
-tribunal adapter ...      # configure adapters (Claude Code, Cursor, Copilot CLI, Codex CLI)
+tribunal pack list        # list available rule packs
+tribunal ci               # CI-mode quality gate (exits non-zero on violation)
+tribunal cost             # local cost rollup
+tribunal policy enable    # enable a shipped policy pack
+tribunal adapter ...      # install adapters (claude-code, cursor, copilot-cli, codex-cli)
 tribunal doctor           # diagnose your setup
 ```
 

@@ -6,9 +6,9 @@ Tribunal follows semver. Security fixes are applied to:
 
 | Version | Supported          |
 |---------|--------------------|
-| 3.0.x   | [ok] Yes           |
-| 2.x     | [x] No (legacy)    |
-| < 2.0   | [x] No             |
+| 3.0.x   | Yes                |
+| 2.x     | No (legacy)        |
+| < 2.0   | No                 |
 
 ## Reporting a vulnerability
 
@@ -39,6 +39,12 @@ Out of scope (please report to the respective vendor):
 - Cloudflare, Stripe, GitHub, or other third-party services we depend on
 - Misconfigured self-hosted deployments (we will help you, but it is not
   a Tribunal vulnerability)
+
+## Who we are
+
+Tribunal is maintained by The Bot Club Pty Ltd, Melbourne, Australia
+(https://thebot.club). The hosted service's privacy policy is at
+https://tribunal.dev/privacy.
 
 ## Bounty
 
